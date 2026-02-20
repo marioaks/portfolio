@@ -1,0 +1,398 @@
+---
+/**
+ * Post Layout
+ * Layout for project case studies
+ */
+import Footer from '@/components/layout/Footer.astro';
+import Navbar from '@/components/layout/Navbar.astro';
+import SEO from '@/components/SEO.astro';
+import { formatDate } from '@/lib/utils';
+import type { CollectionEntry } from 'astro:content';
+import Base from './Base.astro';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  relatedProjects?: CollectionEntry<'projects'>[];
+}
+
+const { project, relatedProjects = [] } = Astro.props;
+const { data, render } = project;
+const { Content } = await render();
+
+const thumbnailUrl = typeof data.thumbnail === 'string' ? data.thumbnail : data.thumbnail.src;
+---
+
+<Base title={`${data.name} | Portfolio`} description={data.description} image={thumbnailUrl}>
+  <SEO
+    title={`${data.name} | Portfolio`}
+    description={data.description}
+    image={thumbnailUrl}
+    article={{
+      publishedTime: data.date,
+      author: 'Mario Aksiyote',
+      categories: data.categories,
+    }}
+  />
+  <Navbar />
+
+  <main class="post-main">
+    <div class="post-container">
+      <a href="/work" class="back-link">← Back to Work</a>
+
+      <header class="post-header">
+        <h1 class="post-title">{data.title}</h1>
+        <p class="post-subtitle">{data.subtitle}</p>
+
+        <div class="post-meta">
+          {data.company && (
+            <span class="meta-item">
+              <span class="meta-label">COMPANY</span>
+              <span class="meta-value">{data.company}</span>
+            </span>
+          )}
+          <span class="meta-item">
+            <span class="meta-label">DATE</span>
+            <span class="meta-value">{formatDate(data.date)}</span>
+          </span>
+          {data.categories && (
+            <span class="meta-item">
+              <span class="meta-label">DISCIPLINE</span>
+              <span class="meta-value">{data.categories.map((c: string) => c.replace(/-/g, ' ')).join(', ')}</span>
+            </span>
+          )}
+        </div>
+
+        {data.collaborators && data.collaborators.length > 0 && (
+          <div class="post-meta">
+            <span class="meta-item">
+              <span class="meta-label">COLLABORATORS</span>
+              <span class="meta-value">{data.collaborators.join(', ')}</span>
+            </span>
+          </div>
+        )}
+      </header>
+    </div>
+
+    <article class="post-content prose">
+      <Content />
+    </article>
+
+    {relatedProjects.length > 0 && (
+      <div class="post-container">
+        <section class="related">
+          <h2 class="related-title">MORE PROJECTS</h2>
+          <div class="related-list">
+            {relatedProjects.slice(0, 4).map((related) => (
+              <a href={`/${related.slug}`} class="related-row">
+                <span class="related-name">{related.data.name}</span>
+                <span class="related-arrow">→</span>
+              </a>
+            ))}
+          </div>
+        </section>
+      </div>
+    )}
+  </main>
+
+  <Footer />
+</Base>
+
+<style>
+  .post-main {
+    min-height: calc(100vh - 160px);
+  }
+
+  .post-container {
+    max-width: var(--content-narrow);
+    margin-inline: auto;
+    padding-inline: var(--page-padding);
+  }
+
+  .back-link {
+    display: inline-block;
+    margin-top: var(--space-md);
+    margin-bottom: var(--space-md);
+    font-family: var(--font-body-sans);
+    font-size: var(--text-label);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-text-muted);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+  }
+
+  .back-link:hover {
+    color: var(--color-text);
+  }
+
+  /* ---- Header ---- */
+  .post-header {
+    margin-bottom: var(--space-lg);
+    padding-bottom: var(--space-lg);
+    border-bottom: 1px solid var(--color-rule);
+  }
+
+  .post-title {
+    font-family: var(--font-display);
+    font-size: var(--text-h1);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    margin: 0 0 var(--space-sm);
+  }
+
+  .post-subtitle {
+    font-family: var(--font-body-serif);
+    font-size: var(--text-body);
+    font-style: italic;
+    color: var(--color-text-muted);
+    line-height: 1.6;
+    max-width: none;
+    margin: 0 0 var(--space-md);
+  }
+
+  .post-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm) var(--space-md);
+  }
+
+  .meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+  }
+
+  .meta-label {
+    font-family: var(--font-body-sans);
+    font-size: var(--text-label);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-text-muted);
+  }
+
+  .meta-value {
+    font-family: var(--font-body-serif);
+    font-size: var(--text-caption);
+    color: var(--color-text);
+    text-transform: capitalize;
+  }
+
+  /* ---- Content ---- */
+  .post-content {
+    max-width: var(--content-narrow);
+    margin-inline: auto;
+    padding-inline: var(--page-padding);
+    margin-bottom: var(--space-xl);
+  }
+
+  /* ---- Related ---- */
+  .related {
+    padding-top: var(--space-lg);
+    border-top: 1px solid var(--color-rule);
+    margin-bottom: var(--space-lg);
+  }
+
+  .related-title {
+    font-family: var(--font-body-sans);
+    font-size: var(--text-label);
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-sm);
+  }
+
+  .related-list {
+    border-top: 1px solid var(--color-rule);
+  }
+
+  .related-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.875rem 0;
+    border-bottom: 1px solid var(--color-rule);
+    text-decoration: none;
+    color: var(--color-text);
+    transition: padding-left var(--transition-normal);
+  }
+
+  .related-row:hover {
+    padding-left: 0.5rem;
+  }
+
+  .related-name {
+    font-family: var(--font-display);
+    font-size: var(--text-body);
+    letter-spacing: -0.01em;
+  }
+
+  .related-arrow {
+    font-family: var(--font-body-sans);
+    font-size: var(--text-caption);
+    color: var(--color-text-light);
+    transition:
+      color var(--transition-fast),
+      transform var(--transition-fast);
+  }
+
+  .related-row:hover .related-arrow {
+    color: var(--color-text);
+    transform: translateX(4px);
+  }
+</style>
+
+<style is:global>
+  /* MDX content styles */
+
+  .post-content .img-figure {
+    margin-block: var(--space-md);
+    margin-inline: 0;
+  }
+
+  .post-content .img-figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .post-content .img-figure figcaption {
+    margin-top: var(--space-xs);
+    font-family: var(--font-body-sans);
+    font-size: var(--text-label);
+    color: var(--color-text-muted);
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  /* Size variants */
+  .post-content .img-figure.size-xs { max-width: 320px; }
+  .post-content .img-figure.size-sm { max-width: 650px; }
+  .post-content .img-figure.size-md { max-width: 768px; }
+
+  /* Full-bleed images */
+  .post-content .img-figure.full-width {
+    width: 100vw;
+    max-width: none;
+    margin-left: calc(-50vw + 50%);
+    margin-right: calc(-50vw + 50%);
+    padding-left: max(var(--page-padding), calc((100vw - 2000px) / 2));
+    padding-right: max(var(--page-padding), calc((100vw - 2000px) / 2));
+  }
+
+  .post-content .img-figure.size-lg.full-width img { max-width: 1000px; margin-inline: auto; }
+  .post-content .img-figure.size-xl.full-width img { max-width: 1250px; margin-inline: auto; }
+  .post-content .img-figure.size-xxl.full-width img { max-width: 2000px; margin-inline: auto; }
+
+  /* FlexImages */
+  .post-content .flex-images {
+    margin-block: var(--space-md);
+  }
+
+  .post-content .flex-images .images-grid {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .post-content .flex-images .images-grid .img-figure {
+    flex: var(--aspect-ratio, 1) 1 0%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    max-width: none;
+  }
+
+  .post-content .flex-images .images-grid .img-figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  @media (max-width: 600px) {
+    .post-content .flex-images .images-grid {
+      flex-wrap: wrap;
+    }
+    .post-content .flex-images .images-grid .img-figure {
+      flex: 1 1 100%;
+    }
+  }
+
+  .post-content .flex-images .images-grid .img-figure.full-width {
+    width: auto;
+    margin-left: 0;
+    margin-right: 0;
+    padding-inline: 0;
+  }
+
+  .post-content .flex-images.full-width {
+    width: 100vw;
+    margin-left: calc(-50vw + 50%);
+    margin-right: calc(-50vw + 50%);
+    padding-inline: var(--page-padding);
+  }
+
+  .post-content .flex-images.full-width .images-grid { max-width: 2000px; margin-inline: auto; }
+  .post-content .flex-images.size-lg .images-grid { max-width: 1000px; margin-inline: auto; }
+  .post-content .flex-images.size-xl .images-grid { max-width: 1250px; margin-inline: auto; }
+  .post-content .flex-images.size-xxl .images-grid { max-width: 2000px; margin-inline: auto; }
+
+  .post-content .flex-images figcaption {
+    margin-top: var(--space-xs);
+    font-family: var(--font-body-sans);
+    font-size: var(--text-label);
+    color: var(--color-text-muted);
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  @media (max-width: 768px) {
+    .post-content .flex-images .images-grid {
+      flex-direction: column;
+    }
+    .post-content .flex-images .images-grid .img-figure {
+      min-width: 100%;
+    }
+  }
+
+  /* Wrap */
+  .post-content .wrap-container {
+    margin-block: var(--space-md);
+    max-width: 1150px;
+    overflow: hidden;
+  }
+
+  .post-content .wrap-container .img-figure {
+    max-width: 380px;
+    margin-block: 0.5rem;
+  }
+
+  .post-content .wrap-container.float-left .img-figure:first-child {
+    float: left;
+    margin-right: var(--space-md);
+    margin-left: 0;
+  }
+
+  .post-content .wrap-container.float-right .img-figure:first-child {
+    float: right;
+    margin-left: var(--space-md);
+    margin-right: 0;
+  }
+
+  .post-content .wrap-container p {
+    max-width: none;
+  }
+
+  @media (max-width: 768px) {
+    .post-content .wrap-container .img-figure {
+      float: none !important;
+      max-width: 100%;
+      margin-inline: 0;
+      margin-bottom: var(--space-sm);
+    }
+  }
+</style>

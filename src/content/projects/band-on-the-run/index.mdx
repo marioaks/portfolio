@@ -1,0 +1,268 @@
+---
+name: 'Band on the Run'
+description: Using machine learning to explore the ways that neighborhoods are connected by live music.
+
+title: 'Band on the Run: Connecting neighborhoods through live music'
+subtitle: The following article looks at how we can use machine learning to explore the ways that neighborhoods are connected by live music. Using Scikit Learn I was able to set up a collaborative filtering model to explore neigborhood, venue, and artist similarities based on touring patterns across the US. I then used D3 to make all the visualizations for the article. A special thanks to Will Shapiro for the writeup.
+
+date: 2018-02-26
+order: 3
+thumbnail: ./media/thumbnail.png
+projectType: 'Article'
+
+company: 'Topos'
+collaborators:
+  - Will Shapiro
+  - Mahir Yavuz
+
+categories:
+  - data-science
+  - data-visualization
+---
+
+import Img from '@/components/mdx/Img.astro';
+import FlexImages from '@/components/mdx/FlexImages.astro';
+
+import thumbnail from './media/thumbnail.png';
+import bushwickAcidBabyJesus from './media/bushwick-acid-baby-jesus.png';
+import bushwickAcidMothersTemple from './media/bushwick-acid-mothers-temple.png';
+import bushwickSimilarityTable from './media/bushwick-similarity-table.png';
+import chicagoFootwork from './media/chicago-footwork.png';
+import closestConnectionsNetwork from './media/closest-connections-network.png';
+import coOccurrenceTable from './media/co-occurrence-table.png';
+import downtownLaSimilarityTable from './media/downtown-la-similarity-table.png';
+import downtownLaTransSiberianOrchestra from './media/downtown-la-trans-siberian-orchestra.png';
+import greatfulDead from './media/greatful-dead.png';
+import introAnimation from './media/intro-animation.gif';
+import maryvaleBradPaisley from './media/maryvale-brad-paisley.png';
+import maryvaleMotleyCrue from './media/maryvale-motley-crue.png';
+import maryvaleSimilarityTable from './media/maryvale-similarity-table.png';
+import maryvaleTobyKeith from './media/maryvale-toby-keith.png';
+import midievalTroubadours from './media/midieval-troubadours.png';
+import recommendations1 from './media/recommendations-1.png';
+import recommendations2 from './media/recommendations-2.png';
+import similarities3d from './media/similarities-3d.gif';
+import similarityIndexComparissonChart from './media/similarity-index-comparisson-chart.png';
+import toursAndyCoeBand from './media/tours-andy-coe-band.gif';
+import toursBobSchneider from './media/tours-bob-schneider.gif';
+import toursJustAnotherFolkSinger from './media/tours-just-another-folk-singer.gif';
+import toursKatyPerry from './media/tours-katy-perry.gif';
+import toursKendrickLamar from './media/tours-kendrick-lamar.gif';
+import toursLadyGaga from './media/tours-lady-gaga.gif';
+import toursRadioactiveChickenHead from './media/tours-radioactive-chicken-head.gif';
+import toursSamEvian from './media/tours-sam-evian.gif';
+import toursSurpriseParty from './media/tours-surprise-party.gif';
+import vaporwave from './media/vaporwave.png';
+
+<Img xxl src={thumbnail} alt="Band on the Run overview" />
+
+_Every day's an endless stream
+Of cigarettes and magazines.
+And each town looks the same to me, the movies and the factories…_
+
+_—Paul Simon_
+
+<Img sm src={introAnimation} alt="Intro animation" />
+
+### From Right Here to Everywhere
+
+A musical scene can indelibly define a place. The specific culture of a neighborhood can give birth to a new sound. From New Orleans Jazz to DC Hardcore, Greenwich Village Folk to Queensbridge Hip Hop, musical scenes have been intertwined with the identity of geographic areas ranging from specific street intersections (Haight Ashbury) to entire metropolitan areas (Nashville).
+
+<FlexImages
+  xl
+  caption="Left: The Grateful Dead at the corner of Haight and Ashbury (credit: Herbie Greene) — Right: Medieval troubadours painted by Simone Martini c. 1315 A.D."
+>
+  <Img src={greatfulDead} alt="Grateful Dead" />
+  <Img src={midievalTroubadours} alt="Medieval troubadours" />
+</FlexImages>
+
+At the same time, since antiquity, music has travelled — from [medieval troubadours](http://www.medieval-life-and-times.info/medieval-music/troubadours.htm), to the traveling opera companies of the mid-nineteenth century, through to the decades long cross-country meanderings of the Grateful Dead.
+
+With the rise of the internet and streaming services, new music can reach millions of geographically distributed fans at once, allowing highly specific genres like Chicago Footwork to develop a passionate following in London and even find new expression in cities as far away as [Hiroshima](https://thump.vice.com/en_us/article/ez8ebp/the-secret-world-of-japanese-footwork). Increasingly the internet itself is the metropolis where genres like Vaporwave and Seapunk are born.
+
+<FlexImages
+  xl
+  caption="Left: Chicago Footwork in Japan (credit: John Calvert), Right: Vaporwave-A genre born on the internet (credit: Reddit)"
+>
+  <Img src={chicagoFootwork} alt="Chicago Footwork" />
+  <Img src={vaporwave} alt="Vaporwave" />
+</FlexImages>
+
+Yet, despite the simultaneous, _everywhere_ nature of the internet and music streaming — or perhaps because of it — touring remains a vital (if [troubled](https://www.nytimes.com/2016/01/25/magazine/touring-cant-save-musicians-in-the-age-of-spotify.html)) facet of the music industry. Musicians continue to connect with fans in neighborhoods across the globe through live shows. In this article we explore the links between these geographically distributed fanbases and ask: how do touring musicians connect neighborhoods?
+
+Since forming [Topos](https://topos.ai/) last February, we've been fascinated by a simple question: _what does distance mean in the 21st century_? While in past articles we've explored holistic understandings of distance that leverage a wide range of heterogeneous data and technologies ([first in New York City](https://medium.com/topos-ai/rethinking-distance-in-new-york-city-d17212d24919), then more broadly [across the US](https://medium.com/topos-ai/introducing-the-topos-similarity-index-and-x-everywhere-82fcec1fb367)), in this article, we focus narrowly on a single dataset and technological approach. In particular, we take the tour dates of musicians traveling across the US from 2008 to the present as the basis for a machine learning model that allows us to develop a tour-based distance metric relating neighborhoods across the US. We then use this metric to algorithmically generate venue and neighborhood suggestions for touring musicians.
+
+_Below: A sampling of touring patterns across the U.S._
+
+<FlexImages xl caption="The jet set: Lady Gaga, Kendrick Lamar, Katy Perry">
+  <Img src={toursLadyGaga} alt="Lady Gaga tours" />
+  <Img src={toursKendrickLamar} alt="Kendrick Lamar tours" />
+  <Img src={toursKatyPerry} alt="Katy Perry tours" />
+</FlexImages>
+
+<FlexImages
+  xl
+  caption="Home/away or on the tour bus: The Radioactive Chicken Head, Bob Schneider, Sam Evian"
+>
+  <Img src={toursRadioactiveChickenHead} alt="Radioactive Chicken Head tours" />
+  <Img src={toursBobSchneider} alt="Bob Schneider tours" />
+  <Img src={toursSamEvian} alt="Sam Evian tours" />
+</FlexImages>
+
+<FlexImages xl caption="Hyper local: Andy Coe Band, Surprise Party, Just Another Folk Singer">
+  <Img src={toursAndyCoeBand} alt="Andy Coe Band tours" />
+  <Img src={toursSurpriseParty} alt="Surprise Party tours" />
+  <Img src={toursJustAnotherFolkSinger} alt="Just Another Folk Singer tours" />
+</FlexImages>
+
+---
+
+##### A Model Built on Co-occurrence
+
+[Collaborative Filtering](https://en.wikipedia.org/wiki/Collaborative_filtering) (CF) is one of the most widely used machine learning approaches for determining distance between entities. Once calculated, these distances are often used to power recommendations. From Spotify's Discover Weekly to Amazon's product recommendations, CF algorithms form an important part of many well known recommendation engines.
+
+<Img
+  xl
+  src={coOccurrenceTable}
+  alt="Co-occurrence table"
+  caption="Neighborhoods that co-occur frequently on tour schedules become closely connected"
+/>
+
+The fuel for CF recommendations are datasets where candidate recommendable items c*o-occur*. Amazon's recommendations are fueled by the co-occurrence of items in users' shopping carts; [Spotify's Discover Weekly is fueled by the co-occurrence](https://hackernoon.com/spotifys-discover-weekly-how-machine-learning-finds-your-new-music-19a41ab76efe) of songs in user generated playlists and listening histories. In our case, the co-occurrence of venues and neighborhoods on the schedules of touring musicians provided the input for our CF-based similarity metric. We were able to construct these schedules by hooking into the [setlist.fm API](https://api.setlist.fm/docs/1.0/index.html), an incredible resource that has data on concerts in the US dating back to 1850.
+
+### Exploration: Neighborhood Similarity
+
+We start exploring our tour-based similarity metric by looking at three very different neighborhoods: Bushwick NYC, Downtown LA, and Maryvale, Phoenix.
+
+<Img
+  src={similarities3d}
+  alt="3D similarity visualization"
+  caption="Neighborhood similarities visualized in three dimensional space"
+/>
+
+---
+
+**Bushwick, NYC**
+
+<FlexImages xl caption="Left: Acid Mothers Temple; Right: Acid Baby Jesus">
+  <Img src={bushwickAcidMothersTemple} alt="Acid Mothers Temple" />
+  <Img src={bushwickAcidBabyJesus} alt="Acid Baby Jesus" />
+</FlexImages>
+
+Bushwick is most similar to other well known hipster neighborhoods across the US. It is perhaps telling that there is _not one but two bands whose names start with the word "Acid"_ amongst the most popular acts in the list of similar neighborhoods.
+
+<Img src={bushwickSimilarityTable} alt="Bushwick similarity table" />
+
+**Popular Musical Acts:** Acid Mothers Temple, John Maus, Ty Segall, Widowspeak, Acid Baby Jesus
+
+---
+
+**Downtown LA**
+
+<Img
+  src={downtownLaTransSiberianOrchestra}
+  alt="Trans Siberian Orchestra"
+  caption="The Trans Siberian Orchestra — a band that has only ever played arenas"
+/>
+
+Home to the 21,000-seat Staples Center, Downtown LA's most similar neighborhoods are other centrally located neighborhoods surrounding big arenas like the Boston Garden and Philadelphia's Wells Fargo Center. Popular acts in these neighborhoods tend to be top-of-the-charts musicians and — across the board — the _Trans-Siberian Orchestra_, a band famous for going directly to arenas without ever having played smaller clubs or opening for other bands.
+
+<Img src={downtownLaSimilarityTable} alt="Downtown LA similarity table" />
+
+**Popular Musical Acts:** Lady Gaga, Rihanna, Katy Perry, Justin Bieber, Trans-Siberian Orchestra
+
+---
+
+**Maryvale, Phoenix**
+
+<FlexImages xl caption="Brad Paisley, Toby Keith, Mötley Crüe">
+  <Img src={maryvaleBradPaisley} alt="Brad Paisley" />
+  <Img src={maryvaleTobyKeith} alt="Toby Keith" />
+  <Img src={maryvaleMotleyCrue} alt="Mötley Crüe" />
+</FlexImages>
+
+[Maryvale](https://en.wikipedia.org/wiki/Maryvale,_Phoenix) — famously one of first planned communities in the United States — is located on the edge of the city of Phoenix; its most similar neighborhoods tend be outside of major metropolitan city centers (Fair Park Dallas), or to form small municipalities in their own rights (Tinley Park IL, Englewood CO). Mainstream Country and Metal are generally the most popular genres, with a solid showing from 70s Classic Rock Bands (Journey, Boston, Styx).
+
+<Img src={maryvaleSimilarityTable} alt="Maryvale similarity table" />
+
+**Popular Musical Acts:** Brad Paisley, Toby Keith, Mötley Crüe, Slipknot, Journey
+
+---
+
+### The Closest Connections
+
+By allowing only the strongest links (>top .1 percentile) between neighborhoods to remain, we can observe some interesting neighborhood groupings. One striking aspect of these groups is their diversity: some are tightly connected geographically (Group 2) while others span the breadth of the country (Group 5); some have narrow genre preferences (Group 4) while others exhibit more eclectic tastes (Group 1).
+
+<Img
+  xxl
+  src={closestConnectionsNetwork}
+  alt="Network diagram of neighborhood clusters"
+  caption="Network diagram of neighborhood clusters"
+/>
+
+---
+
+##### Group 1: Pacific Northwest
+
+Separated by 182 Miles, this small cluster of two neighborhoods spans a wide range of genres. Within this stylistic diversity, the most frequent acts tend to be older, established medium-popularity performers
+
+**Top acts:** Indigo Girls, The B‐52s, Brandi Carlile, Ziggy Marley, Aimee Mann
+
+---
+
+##### Group 2: Insider NYC
+
+Separated by just 4 Miles, this small cluster is the tightest geographically. Group 2 is also the most 'local', with 16 of the top 20 (mainly alt/indie) performers based in NYC.
+
+**Top Acts:** Widowspeak, Moon Hooch, Men and Whales, The Bottom Dollars, Sharon Van Etten
+
+---
+
+##### Group 3: Almost Country
+
+Largely comprised of western neighborhoods (with Tinley Park IL as the sole exception), group 3 has a corresponding passion for country music; half of the top ten acts are mainstream country musicians (Brad Paisley, Luke Bryan, Toby Keith, Zac Brown Band, Rascal Flatts). As in the earlier exploration of Maryvale, Mainstream metal and 70's classic rock are also favorites.
+
+**Top Acts:** Brad Paisley, Slipknot, Luke Bryan, Mötley Crüe, Journey
+
+---
+
+##### Group 4: Central Downtown Areas
+
+Connecting centrally located downtown areas, Group 4 is the most geographically dispersed. In contrast to this geographic diversity, Group 4 is tightly focused on a particular spectrum of sound — the pop-punk/emo/post-punk continuum (with some Comedic Metal — Steel Panther, Gwar — sprinkled in).
+
+**Top Acts:** Steel Panther, Say Anything, All Time Low, The Used, Mayday Parade
+
+---
+
+##### Group 5: Arena Haloes
+
+Centered around huge stadiums (NYC's Madison Square Garden, The Boston Garden, Chicago's United Center) the neighborhoods in Group 5 are visited by arena-filling superstars like Bon Jovi, Kanye West, and of course, Billy Joel whose monthly MSG residency (and [accompanying helicopter commute](https://www.newyorker.com/magazine/2014/10/27/thirty-three-hit-wonder)) has become legendary.
+
+**Top Acts:** Trans‐Siberian Orchestra, Bon Jovi, Roger Waters, Rihanna, Katy Perry
+
+---
+
+### Recommendations
+
+Similarity metrics are often constructed in order to power recommendation engines. And where Spotify might recommend an album or Netflix might suggest a movie, here we give examples of using our similarity metric to recommend venues and neighborhoods for touring musicians, focusing on locations where the musician rarely, if ever, performs. For each act, we also produce a list of similar musicians based on their touring schedules.
+
+We then flip directions and focus on location, recommending musicians who have yet to perform but would be most likely to find an audience for a sampling of venues.
+
+<Img xxl src={recommendations1} alt="Recommendations part 1" />
+<Img xxl src={recommendations2} alt="Recommendations part 2" />
+
+---
+
+### From Nodes to Edges
+
+In this article, we've constructed a narrow, highly specific view of place, ignoring myriad factors that shape neighborhoods. While there is a small but statistically significant correlation between the similarity metric constructed here and the [Topos Similarity Index](https://medium.com/topos-ai/introducing-the-topos-similarity-index-and-x-everywhere-82fcec1fb367) (which increases for certain cities), these measures are largely orthogonal. The TSI is a holistic measure of similarity, encompassing everything from the form of the built environment to the ratio of big box stores to local retailers, while here we have worked with a single data source pertaining to one facet of culture.
+
+<Img
+  src={similarityIndexComparissonChart}
+  alt="Similarity index comparison"
+  caption="Tour Based Similarity vs the Topos Similarity Index for Boston <> US. Pearson Correlation of .249, p <<.05"
+/>
+
+Yet even this narrow view reveals much about neighborhoods, from their form (the connected downtown neighborhoods surrounding large arenas) to their milieu (the hipster neighborhoods connected to Bushwick).
+
+We believe this approach starts to demonstrate the potential of _understanding location as a set of relationships_ rather than solely as a set of isolated points or regions to which metrics are ascribed. Many applications of Location Intelligence — from opening a new store to planning a trip, launching a political campaign to arranging a tour — are ultimately about relationships: Brand and customer, traveller and a foreign culture, politician and constituent, touring musician and fan. Understanding the manifold ways one place is similar to another provides rich context for expanding these relationships into new territories.

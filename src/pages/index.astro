@@ -1,0 +1,373 @@
+---
+/**
+ * Home Page
+ * Full-viewport hero with corner-pinned layout and shader
+ */
+import Base from '@/layouts/Base.astro';
+import Footer from '@/components/layout/Footer.astro';
+import HeroShader from '@/components/ui/HeroShader';
+import SEO from '@/components/SEO.astro';
+import { getCollection } from 'astro:content';
+
+const allProjects = await getCollection('projects');
+const projects = allProjects
+  .filter((p) => !p.data.hidden && !p.data.draft)
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .slice(0, 4);
+---
+
+<Base>
+  <SEO />
+
+  <section class="hero">
+    <!-- Shader background -->
+    <div class="shader-wrap">
+      <HeroShader client:load />
+    </div>
+
+    <!-- Top-left: Navigation -->
+    <nav class="hero-nav fade-in" style="--delay: 0.1s">
+      <a href="/work" class="nav-item">[01] WORK</a>
+      <a href="/resume" class="nav-item">[02] ABOUT</a>
+      <a href="/contact" class="nav-item">[03] CONTACT</a>
+    </nav>
+
+    <!-- Top-right: Identity -->
+    <div class="hero-identity fade-in" style="--delay: 0.2s">
+      <h1 class="identity-name">Mario<br />Aksiyote</h1>
+      <span class="identity-role">Software Engineer</span>
+    </div>
+
+    <!-- Date — bottom center -->
+    <div class="hero-date fade-in" style="--delay: 0.4s" id="hero-date"></div>
+
+    <!-- Bottom-left: Statement -->
+    <div class="hero-statement fade-in" style="--delay: 0.5s">
+      <p class="statement-text">
+        Building high-craft user experiences at scale for 8+ years.
+        Frontend expert in React&nbsp;+&nbsp;TypeScript. Currently at&nbsp;Spotify.
+      </p>
+    </div>
+
+    <!-- Bottom-right: Selected work -->
+    <div class="hero-work fade-in" style="--delay: 0.6s">
+      <span class="work-label">SELECTED WORK</span>
+      <div class="work-list">
+        {projects.map((project, i) => (
+          <a href={`/${project.slug}`} class="work-item">
+            <span class="work-num">[{String(i + 1).padStart(2, '0')}]</span>
+            <span class="work-name">{project.data.name}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="scroll-hint fade-in" style="--delay: 1.2s">
+      <span class="scroll-text">SCROLL</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <Footer />
+</Base>
+
+<script is:inline>
+  function updateDate() {
+    var el = document.getElementById('hero-date');
+    if (!el) return;
+    var now = new Date();
+    var months = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+    var day = String(now.getDate()).padStart(2, '0');
+    var month = months[now.getMonth()];
+    var year = now.getFullYear();
+    var h = String(now.getHours()).padStart(2, '0');
+    var m = String(now.getMinutes()).padStart(2, '0');
+    el.textContent = h + ':' + m + ' — ' + day + '.' + month + '.' + year;
+  }
+  updateDate();
+  setInterval(updateDate, 30000);
+  document.addEventListener('astro:page-load', function() { updateDate(); });
+</script>
+
+<style>
+  /* ============================================
+     Entrance animation
+     ============================================ */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(8px);
+    animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation-delay: var(--delay, 0s);
+  }
+
+  @keyframes fadeUp {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fade-in {
+      opacity: 1;
+      transform: none;
+      animation: none;
+    }
+  }
+
+  /* ============================================
+     HERO — Full viewport, corner-pinned
+     ============================================ */
+  .hero {
+    position: relative;
+    height: 100vh;
+    height: 100dvh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto 1fr auto;
+    padding: 2.5rem var(--page-padding) 2.5rem;
+    overflow: hidden;
+  }
+
+  .shader-wrap {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .hero > :not(.shader-wrap) {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ---- Top-left: Nav ---- */
+  .hero-nav {
+    grid-column: 1;
+    grid-row: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.0625rem;
+    align-self: start;
+  }
+
+  .nav-item {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.05em;
+    color: var(--color-text);
+    text-decoration: none;
+    transition: opacity var(--transition-fast);
+    line-height: 1.7;
+  }
+
+  .nav-item:hover {
+    opacity: 0.35;
+  }
+
+  /* ---- Top-right: Identity ---- */
+  .hero-identity {
+    grid-column: 2;
+    grid-row: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    align-self: start;
+    gap: 0.5rem;
+  }
+
+  .identity-name {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    line-height: 0.95;
+    color: var(--color-text);
+    text-align: right;
+    margin: 0;
+  }
+
+  .identity-role {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.05em;
+    color: var(--color-text-muted);
+    line-height: 1;
+  }
+
+  /* ---- Date — bottom center ---- */
+  .hero-date {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.06em;
+    color: var(--color-text-light);
+    white-space: nowrap;
+  }
+
+  /* ---- Bottom-left: Statement ---- */
+  .hero-statement {
+    grid-column: 1;
+    grid-row: 3;
+    align-self: end;
+    padding-bottom: 3rem;
+  }
+
+  .statement-text {
+    font-family: var(--font-body-serif);
+    font-size: clamp(1rem, 1.6vw, 1.25rem);
+    font-style: italic;
+    line-height: 1.5;
+    color: var(--color-text);
+    max-width: 26em;
+    margin: 0;
+  }
+
+  /* ---- Bottom-right: Work list ---- */
+  .hero-work {
+    grid-column: 2;
+    grid-row: 3;
+    align-self: end;
+    text-align: right;
+    padding-bottom: 3rem;
+  }
+
+  .work-label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.1em;
+    color: var(--color-text-light);
+    margin-bottom: 0.5rem;
+  }
+
+  .work-list {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.125rem;
+  }
+
+  .work-item {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.625em;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.03em;
+    color: var(--color-text);
+    text-decoration: none;
+    transition: opacity var(--transition-fast);
+    line-height: 1.7;
+  }
+
+  .work-item:hover {
+    opacity: 0.35;
+  }
+
+  .work-num {
+    color: var(--color-text-light);
+    font-size: 0.5625rem;
+  }
+
+  .work-name {
+    text-transform: uppercase;
+  }
+
+  /* ---- Scroll indicator ---- */
+  .scroll-hint {
+    position: absolute;
+    bottom: 2.5rem;
+    right: var(--page-padding);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .scroll-text {
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.12em;
+    color: var(--color-text-light);
+    writing-mode: vertical-lr;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 2rem;
+    background: var(--color-text-light);
+    animation: scrollPulse 2s ease-in-out infinite;
+    transform-origin: top;
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; transform: scaleY(0.5); }
+    50% { opacity: 1; transform: scaleY(1); }
+  }
+
+  /* ---- Responsive ---- */
+  @media (max-width: 768px) {
+    .hero {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto 1fr auto auto;
+      padding: 1.5rem var(--page-padding) 1.5rem;
+    }
+
+    .hero-nav {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    .hero-identity {
+      grid-column: 1;
+      grid-row: 1;
+      position: absolute;
+      top: 1.5rem;
+      right: var(--page-padding);
+    }
+
+    .identity-name {
+      font-size: 1.75rem;
+    }
+
+    .hero-date {
+      display: none;
+    }
+
+    .hero-statement {
+      grid-column: 1;
+      grid-row: 3;
+      padding-bottom: 2rem;
+    }
+
+    .hero-work {
+      grid-column: 1;
+      grid-row: 4;
+      text-align: left;
+      padding-bottom: 3.5rem;
+    }
+
+    .work-list {
+      align-items: flex-start;
+    }
+
+    .scroll-hint {
+      bottom: 1.5rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .identity-name {
+      font-size: 1.375rem;
+    }
+
+    .statement-text {
+      font-size: 0.9375rem;
+    }
+  }
+</style>

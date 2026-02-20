@@ -1,0 +1,123 @@
+/**
+ * Typography
+ * Editorial type system — Louize Display for headlines, Sohne for utility
+ */
+
+@layer base {
+  body {
+    font-family: var(--font-body-serif);
+    font-size: var(--text-body);
+    font-weight: 400;
+    line-height: 1.6;
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Headings — Louize Display */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  h1 { font-size: var(--text-h1); }
+  h2 { font-size: var(--text-h2); }
+  h3 { font-size: var(--text-h3); }
+  h4 { font-size: var(--text-h3); }
+  h5 { font-size: var(--text-body); }
+  h6 { font-size: var(--text-caption); }
+
+  /* Paragraphs */
+  p {
+    margin-bottom: 1.375rem;
+    max-width: 60ch;
+  }
+
+  strong, b {
+    font-weight: 700;
+  }
+
+  em, i {
+    font-style: italic;
+  }
+
+  /* Links in prose */
+  :where(article, .prose) a {
+    color: var(--color-text);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+    text-decoration-color: var(--color-text-light);
+    transition: text-decoration-color var(--transition-fast);
+  }
+
+  :where(article, .prose) a:hover {
+    text-decoration-color: var(--color-text);
+  }
+
+  /* Blockquotes */
+  blockquote {
+    font-family: var(--font-body-serif);
+    font-size: 1.25rem;
+    font-style: italic;
+    line-height: 1.7;
+    padding-left: var(--space-md);
+    border-left: 1px solid var(--color-rule);
+    margin-block: var(--space-md);
+    color: var(--color-text-muted);
+  }
+
+  /* Horizontal rule */
+  hr {
+    border: none;
+    height: 1px;
+    background: var(--color-rule);
+    margin-block: var(--space-lg);
+  }
+
+  /* Code */
+  code {
+    font-family: ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, monospace;
+    font-size: 0.875em;
+    background: var(--color-bg-alt);
+    padding: 0.15em 0.4em;
+    border-radius: 2px;
+  }
+
+  pre {
+    background: var(--color-bg-alt);
+    padding: var(--space-md);
+    overflow-x: auto;
+    margin-block: var(--space-md);
+  }
+
+  pre code {
+    background: none;
+    padding: 0;
+  }
+
+  /* Lists in prose */
+  :where(article, .prose) ul,
+  :where(article, .prose) ol {
+    padding-left: 1.5em;
+    margin-bottom: 1.375rem;
+  }
+
+  :where(article, .prose) ul { list-style-type: disc; }
+  :where(article, .prose) ol { list-style-type: decimal; }
+  :where(article, .prose) li { margin-bottom: 0.5em; }
+
+  /* Captions */
+  figcaption {
+    font-family: var(--font-body-sans);
+    font-size: var(--text-label);
+    color: var(--color-text-muted);
+    margin-top: var(--space-sm);
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+}

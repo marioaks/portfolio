@@ -1,0 +1,22 @@
+---
+/**
+ * Wrap Component for MDX
+ * Text wraps around the first image
+ *
+ * Usage:
+ *   <Wrap>
+ *     <Img src={...} alt="..." />
+ *     Text content that will wrap around the image...
+ *   </Wrap>
+ */
+
+interface Props {
+  float?: 'left' | 'right';
+}
+
+const { float = 'left' } = Astro.props;
+---
+
+<div class={`wrap-container float-${float}`}>
+  <slot />
+</div>

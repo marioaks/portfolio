@@ -1,0 +1,20 @@
+# Build outputs
+dist/
+.astro/
+
+# Dependencies
+node_modules/
+
+# Public assets (don't format binary files)
+public/
+
+# Package manager files
+package-lock.json
+pnpm-lock.yaml
+
+# Git
+.git/
+
+# IDE
+.vscode/
+.idea/

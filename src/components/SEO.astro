@@ -1,0 +1,119 @@
+---
+/**
+ * SEO Component
+ * Generates JSON-LD structured data for better search engine visibility
+ */
+import { SITE } from '@/lib/constants';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  article?: {
+    publishedTime: Date;
+    modifiedTime?: Date;
+    author?: string;
+    categories?: string[];
+  };
+}
+
+const {
+  title = SITE.title,
+  description = SITE.description,
+  image = SITE.ogImage,
+  article,
+} = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const imageURL = new URL(image, Astro.site);
+
+// Author JSON-LD
+const authorJSONLD = {
+  '@type': 'Person',
+  name: SITE.author.name,
+  email: SITE.author.email,
+};
+
+// Base website schema
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  url: SITE.url,
+  name: SITE.title,
+  alternateName: SITE.titleAlt,
+  description: SITE.description,
+};
+
+// Article schema (for blog posts/projects)
+const articleSchema = article
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'BlogPosting',
+      url: canonicalURL.toString(),
+      name: title,
+      headline: title,
+      description: description,
+      image: {
+        '@type': 'ImageObject',
+        url: imageURL.toString(),
+      },
+      author: authorJSONLD,
+      publisher: {
+        '@type': 'Organization',
+        name: SITE.author.name,
+        logo: {
+          '@type': 'ImageObject',
+          url: new URL(SITE.ogImage, Astro.site).toString(),
+        },
+      },
+      datePublished: article.publishedTime.toISOString(),
+      ...(article.modifiedTime && { dateModified: article.modifiedTime.toISOString() }),
+      ...(article.categories && { keywords: article.categories.join(', ') }),
+    }
+  : null;
+
+// Breadcrumb schema
+const breadcrumbSchema = article
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          item: {
+            '@id': SITE.url,
+            name: 'Home',
+          },
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          item: {
+            '@id': `${SITE.url}/work`,
+            name: 'Work',
+          },
+        },
+        {
+          '@type': 'ListItem',
+          position: 3,
+          item: {
+            '@id': canonicalURL.toString(),
+            name: title,
+          },
+        },
+      ],
+    }
+  : null;
+
+// Combine all schemas
+const schemas = [websiteSchema, ...(articleSchema ? [articleSchema, breadcrumbSchema] : [])].filter(
+  Boolean
+);
+---
+
+{
+  schemas.map((schema) => (
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+  ))
+}

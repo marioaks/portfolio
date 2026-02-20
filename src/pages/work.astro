@@ -1,0 +1,248 @@
+---
+/**
+ * Work Page
+ * Typographic project listing with text-based filters
+ */
+import Page from '@/layouts/Page.astro';
+import { getCollection } from 'astro:content';
+import { kebabToTitle } from '@/lib/utils';
+
+const allProjects = await getCollection('projects');
+const projects = allProjects
+  .filter((p) => !p.data.hidden && !p.data.draft)
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+
+const allCategories = [...new Set(projects.flatMap((p) => p.data.categories))].sort();
+---
+
+<Page title="Work" description="Selected projects and case studies">
+  <div class="work-page">
+    <header class="page-header">
+      <h1 class="page-title">Work</h1>
+
+      <div class="filters" id="filter-buttons">
+        <button class="filter active" data-category="all">All</button>
+        {
+          allCategories.map((cat) => (
+            <button class="filter" data-category={cat}>
+              {kebabToTitle(cat)}
+            </button>
+          ))
+        }
+      </div>
+    </header>
+
+    <div class="project-list" id="projects-table">
+      {
+        projects.map((project) => (
+          <a
+            href={`/${project.slug}`}
+            class="project-row"
+            data-categories={project.data.categories.join(',')}
+          >
+            <div class="row-main">
+              <span class="row-name">{project.data.name}</span>
+              <span class="row-desc">{project.data.description}</span>
+            </div>
+            <div class="row-meta">
+              <span class="row-company">{project.data.company || ''}</span>
+              <span class="row-year">{project.data.date.getFullYear()}</span>
+              <span class="row-arrow">→</span>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</Page>
+
+<script is:inline>
+  function setupFilters() {
+    var buttons = document.querySelectorAll('.filter');
+    var rows = document.querySelectorAll('.project-row');
+
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var category = btn.getAttribute('data-category');
+
+        buttons.forEach(function (b) {
+          b.classList.remove('active');
+        });
+        btn.classList.add('active');
+
+        rows.forEach(function (row) {
+          var rowCategories = row.getAttribute('data-categories');
+          var cats = rowCategories ? rowCategories.split(',') : [];
+          if (category === 'all' || cats.indexOf(category) !== -1) {
+            row.style.display = '';
+          } else {
+            row.style.display = 'none';
+          }
+        });
+      });
+    });
+  }
+
+  setupFilters();
+  document.addEventListener('astro:page-load', setupFilters);
+</script>
+
+<style>
+  .work-page {
+    max-width: var(--content-max-width);
+    margin-inline: auto;
+    padding: var(--space-xl) var(--page-padding) var(--space-xl);
+  }
+
+  /* ---- Header ---- */
+  .page-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-md);
+    margin-bottom: var(--space-lg);
+  }
+
+  .page-title {
+    font-family: var(--font-display);
+    font-size: var(--text-display);
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    line-height: 0.9;
+    margin: 0;
+  }
+
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+  }
+
+  .filter {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--color-text-light);
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    transition: color var(--transition-fast);
+  }
+
+  .filter:hover {
+    color: var(--color-text);
+  }
+
+  .filter.active {
+    color: var(--color-text);
+  }
+
+  /* ---- Project List ---- */
+  .project-list {
+    border-top: 1px solid var(--color-rule);
+  }
+
+  .project-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-md);
+    padding: 1.125rem 0;
+    border-bottom: 1px solid var(--color-rule);
+    text-decoration: none;
+    color: var(--color-text);
+    transition: padding-left var(--transition-normal);
+  }
+
+  .project-row:hover {
+    padding-left: 0.5rem;
+  }
+
+  .row-main {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 0;
+  }
+
+  .row-name {
+    font-family: var(--font-display);
+    font-size: clamp(1.125rem, 2vw, 1.375rem);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+  }
+
+  .row-desc {
+    font-family: var(--font-body-serif);
+    font-size: var(--text-caption);
+    font-style: italic;
+    color: var(--color-text-muted);
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .row-meta {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    flex-shrink: 0;
+  }
+
+  .row-company,
+  .row-year {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--color-text-muted);
+    white-space: nowrap;
+  }
+
+  .row-arrow {
+    font-family: var(--font-mono);
+    font-size: var(--text-caption);
+    color: var(--color-text-light);
+    transition:
+      color var(--transition-fast),
+      transform var(--transition-fast);
+    display: inline-block;
+  }
+
+  .project-row:hover .row-arrow {
+    color: var(--color-text);
+    transform: translateX(4px);
+  }
+
+  /* ---- Responsive ---- */
+  @media (max-width: 768px) {
+    .page-header {
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .page-title {
+      font-size: var(--text-h1);
+    }
+
+    .project-row {
+      flex-direction: column;
+      gap: 0.25rem;
+      padding: 0.875rem 0;
+    }
+
+    .row-desc {
+      display: none;
+    }
+
+    .row-meta {
+      gap: 0.75rem;
+    }
+  }
+</style>

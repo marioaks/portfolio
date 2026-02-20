@@ -1,104 +1,44 @@
 {
-  "name": "Portfolio",
-  "description": "Portfolio of my best and most recent work.",
-  "version": "1.0.0",
-  "author": "Mario Aksiyote",
+  "name": "portfolio",
+  "type": "module",
+  "version": "2.0.0",
+  "description": "Personal portfolio built with Astro, TypeScript, and modern CSS",
+  "author": "Mario Aksiyote <maksiyote@gmail.com>",
+  "license": "MIT",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "lint": "eslint . --ext .js,.ts,.astro",
+    "lint:fix": "eslint . --ext .js,.ts,.astro --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "astro check",
+    "check": "npm run typecheck && npm run lint && npm run format:check",
+    "clean": "rm -rf dist .astro node_modules/.cache"
+  },
   "dependencies": {
-    "@emotion/core": "^10.1.1",
-    "@emotion/react": "^11.1.1",
-    "@emotion/styled": "^11.0.0",
-    "@fortawesome/fontawesome-svg-core": "^1.2.32",
-    "@fortawesome/free-solid-svg-icons": "^5.15.1",
-    "@mdx-js/mdx": "^2.0.0-next.8",
-    "@mdx-js/react": "^2.0.0-next.8",
-    "eslint-import-resolver-alias": "^1.1.2",
-    "gatsby": "^2.27.0",
-    "gatsby-image": "^2.6.0",
-    "gatsby-plugin-advanced-sitemap": "^1.5.6",
-    "gatsby-plugin-catch-links": "^2.5.0",
-    "gatsby-plugin-emotion": "^5.0.0-next.0",
-    "gatsby-plugin-heap": "^1.1.0",
-    "gatsby-plugin-lodash": "^3.5.0",
-    "gatsby-plugin-manifest": "^2.7.0",
-    "gatsby-plugin-mdx": "^1.5.0",
-    "gatsby-plugin-netlify-cms": "^4.5.0",
-    "gatsby-plugin-nprogress": "^2.5.0",
-    "gatsby-plugin-postcss": "^2.3.12",
-    "gatsby-plugin-react-helmet": "^3.5.0",
-    "gatsby-plugin-react-svg": "^3.0.0",
-    "gatsby-plugin-sharp": "^2.9.0",
-    "gatsby-remark-copy-linked-files": "^2.5.0",
-    "gatsby-remark-images": "^3.6.0",
-    "gatsby-remark-lazy-load": "^1.0.2",
-    "gatsby-remark-relative-images": "^0.3.0",
-    "gatsby-source-filesystem": "^2.6.0",
-    "gatsby-transformer-sharp": "^2.7.0",
-    "lazysizes": "^5.2.2",
-    "lodash": "^4.17.20",
-    "mo-js": "^0.288.2",
-    "moment": "^2.29.1",
-    "postcss": "^8.1.8",
-    "react": "^16.14.0",
-    "react-dom": "^16.14.0",
-    "react-helmet": "^6.1.0",
-    "react-medium-image-zoom": "^4.3.1",
-    "twin.macro": "^1.12.1",
-    "url-join": "^4.0.0"
+    "@astrojs/check": "^0.9.0",
+    "@astrojs/mdx": "^4.0.0",
+    "@astrojs/react": "^4.4.2",
+    "@astrojs/sitemap": "^3.2.0",
+    "@paper-design/shaders-react": "^0.0.69",
+    "astro": "^5.0.0",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3",
+    "sharp": "^0.34.5"
   },
   "devDependencies": {
-    "@babel/plugin-proposal-export-default-from": "^7.12.1",
-    "eslint": "^7.13.0",
-    "eslint-config-airbnb": "^18.2.1",
-    "eslint-config-prettier": "^6.14.0",
-    "eslint-plugin-import": "^2.22.1",
-    "eslint-plugin-jsx-a11y": "^6.3.1",
-    "eslint-plugin-react": "^7.21.5",
-    "gh-pages": "^3.1.0",
-    "postcss-import": "^12.0.1",
-    "postcss-preset-env": "^6.7.0",
-    "prettier": "^2.2.0",
-    "remark-cli": "^8.0.1",
-    "remark-preset-lint-recommended": "^4.0.1",
-    "stylelint": "^13.8.0",
-    "stylelint-config-prettier": "^8.0.2",
-    "stylelint-config-standard": "^20.0.0",
-    "tailwindcss": "^1.9.6",
-    "tailwindcss-multi-column": "^1.0.2",
-    "write-good": "^1.0.3"
+    "@typescript-eslint/eslint-plugin": "^8.0.0",
+    "@typescript-eslint/parser": "^8.0.0",
+    "eslint": "^9.0.0",
+    "eslint-plugin-astro": "^1.0.0",
+    "prettier": "^3.0.0",
+    "prettier-plugin-astro": "^0.14.0",
+    "typescript": "^5.7.0"
   },
-  "peerDependencies": {
-    "postcss": "^8.0.0"
+  "engines": {
+    "node": ">=20.0.0"
   },
-  "keywords": [
-    "gatsby"
-  ],
-  "license": "MIT",
-  "main": "n/a",
-  "scripts": {
-    "start-fast": "GATSBY_HOT_LOADER=fast-refresh gatsby develop",
-    "start": "gatsby develop",
-    "serve": "gatsby serve",
-    "build": "gatsby build",
-    "build:pp": "gatsby build --prefix-paths",
-    "build:gh": "npm run clean && npm run build:pp && gh-pages -d public",
-    "clean": "rm -rf public && rm -rf .cache",
-    "write-good": "write-good $(glob '**/*.{md, mdx}')",
-    "lint": "source ./config/scripts/lint.sh && lint",
-    "format": "source ./config/scripts/format.sh && format"
-  },
-  "babelMacros": {
-    "twin": {
-      "config": "./config/style/tailwind.config.js",
-      "preset": "emotion",
-      "hasSuggestions": true,
-      "debugProp": true,
-      "debugPlugins": false,
-      "debug": false
-    }
-  },
-  "remarkConfig": {
-    "plugins": [
-      "remark-preset-lint-recommended"
-    ]
-  }
+  "packageManager": "pnpm@9.7.0+sha512.dc09430156b427f5ecfc79888899e1c39d2d690f004be70e05230b72cb173d96839587545d09429b55ac3c429c801b4dc3c0e002f653830a420fa2dd4e3cf9cf"
 }

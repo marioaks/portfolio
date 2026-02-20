@@ -1,0 +1,14 @@
+/**
+ * Global Styles
+ * Main entry point for all CSS - uses cascade layers for specificity control
+ */
+
+/* Define layer order - later layers have higher specificity */
+@layer reset, tokens, base, components, utilities;
+
+/* Import all style modules */
+@import './reset.css';
+@import './tokens.css';
+@import './fonts.css';
+@import './typography.css';
+@import './utilities.css';

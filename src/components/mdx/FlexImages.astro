@@ -1,0 +1,42 @@
+---
+/**
+ * FlexImages Component for MDX
+ * Display multiple images side by side
+ *
+ * Usage:
+ *   <FlexImages xl caption="Description">
+ *     <Img src={img1} alt="..." />
+ *     <Img src={img2} alt="..." />
+ *   </FlexImages>
+ */
+
+interface Props {
+  caption?: string;
+  xs?: boolean;
+  sm?: boolean;
+  md?: boolean;
+  lg?: boolean;
+  xl?: boolean;
+  xxl?: boolean;
+}
+
+const { caption, xs, sm, md, lg, xl, xxl } = Astro.props;
+
+// Build class list (default to lg if no size specified)
+const classes: string[] = ['flex-images'];
+
+if (xxl) classes.push('size-xxl', 'full-width');
+else if (xl) classes.push('size-xl', 'full-width');
+else if (lg) classes.push('size-lg', 'full-width');
+else if (md) classes.push('size-md');
+else if (sm) classes.push('size-sm');
+else if (xs) classes.push('size-xs');
+else classes.push('size-lg', 'full-width'); // Default
+---
+
+<figure class={classes.join(' ')}>
+  <div class="images-grid">
+    <slot />
+  </div>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>

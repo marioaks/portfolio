@@ -1,0 +1,33 @@
+{
+  "recommendations": [
+    // Astro - Essential for .astro files
+    "astro-build.astro-vscode",
+
+    // Prettier - Code formatting
+    "esbenp.prettier-vscode",
+
+    // ESLint - Code linting
+    "dbaeumer.vscode-eslint",
+
+    // TypeScript - Enhanced TS support
+    "ms-vscode.vscode-typescript-next",
+
+    // EditorConfig - Consistent editor settings
+    "editorconfig.editorconfig",
+
+    // CSS - Better CSS IntelliSense
+    "bradlc.vscode-tailwindcss",
+
+    // MDX - Better MDX support
+    "unifiedjs.vscode-mdx",
+
+    // Error Lens - Inline error display
+    "usernamehw.errorlens",
+
+    // Auto Rename Tag - HTML/JSX tag renaming
+    "formulahendry.auto-rename-tag",
+
+    // Better Comments - Colorful comments
+    "aaron-bond.better-comments"
+  ]
+}

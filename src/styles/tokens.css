@@ -1,0 +1,53 @@
+/**
+ * Design Tokens
+ * Warm, editorial palette — light mode only
+ */
+
+@layer tokens {
+  :root {
+    /* Colors — warm monochrome */
+    --color-bg: #faf8f5;
+    --color-bg-alt: #f0ede8;
+    --color-text: #2a2722;
+    --color-text-muted: #8a8580;
+    --color-text-light: #c4c0bb;
+    --color-border: #e0ddd8;
+    --color-rule: #e0ddd8;
+
+    /* Typography — Font families */
+    --font-display: 'Louize Display', Georgia, serif;
+    --font-body-serif: 'Louize', Georgia, serif;
+    --font-body-sans: 'Sohne', system-ui, sans-serif;
+    --font-mono: 'SF Mono', 'Fira Code', 'Cascadia Code', ui-monospace, monospace;
+    --font-article-serif: 'Tiempos Text', Georgia, serif;
+    --font-article-headline: 'Tiempos Headline', Georgia, serif;
+
+    /* Type scale */
+    --text-display: clamp(3.5rem, 7vw, 6rem);
+    --text-h1: clamp(2.5rem, 5vw, 4rem);
+    --text-h2: clamp(1.75rem, 3.5vw, 2.5rem);
+    --text-h3: 1.5rem;
+    --text-body-lg: clamp(1.125rem, 1.8vw, 1.5rem);
+    --text-body: 1rem;
+    --text-caption: 0.875rem;
+    --text-label: 0.6875rem;
+    --text-micro: 0.625rem;
+
+    /* Spacing */
+    --space-xs: 0.5rem;
+    --space-sm: 1rem;
+    --space-md: 2rem;
+    --space-lg: 4rem;
+    --space-xl: 6rem;
+    --space-2xl: 10rem;
+
+    /* Layout */
+    --content-max-width: 1200px;
+    --content-narrow: 720px;
+    --page-padding: clamp(1.25rem, 4vw, 3rem);
+
+    /* Transitions */
+    --transition-fast: 150ms ease;
+    --transition-normal: 300ms ease;
+  }
+}

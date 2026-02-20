@@ -1,0 +1,58 @@
+---
+/**
+ * 404 Page
+ */
+import Page from '@/layouts/Page.astro';
+---
+
+<Page title="Page Not Found">
+  <div class="not-found">
+    <h1 class="title">404</h1>
+    <p class="message">The page you're looking for doesn't exist.</p>
+    <a href="/" class="back-link">← Back to Home</a>
+  </div>
+</Page>
+
+<style>
+  .not-found {
+    text-align: center;
+    padding: var(--space-2xl) var(--page-padding);
+    min-height: 50vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .title {
+    font-family: var(--font-display);
+    font-size: clamp(6rem, 15vw, 12rem);
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    margin-bottom: var(--space-sm);
+    color: var(--color-text-light);
+  }
+
+  .message {
+    font-family: var(--font-body-serif);
+    font-size: var(--text-body);
+    font-style: italic;
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-md);
+  }
+
+  .back-link {
+    font-family: var(--font-body-sans);
+    font-size: var(--text-label);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    color: var(--color-text);
+    transition: opacity var(--transition-fast);
+  }
+
+  .back-link:hover {
+    opacity: 0.4;
+  }
+</style>

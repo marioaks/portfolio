@@ -1,0 +1,47 @@
+---
+/**
+ * Dynamic Project Page
+ *
+ * Generates a page for each project in the content collection.
+ * Calculates related projects based on category overlap.
+ */
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Post from '@/layouts/Post.astro';
+import { commonCategories } from '@/lib/utils';
+
+export async function getStaticPaths() {
+  const allProjects = await getCollection('projects');
+  const projects = allProjects.filter((p) => !p.data.hidden && !p.data.draft);
+
+  return projects.map((project) => {
+    // Find related projects by category overlap
+    const otherProjects = projects.filter((p) => p.slug !== project.slug);
+
+    const sortedByRelevance = [...otherProjects].sort((a, b) => {
+      const projectCats = project.data.categories || [];
+      const aScore = commonCategories(a.data.categories || [], projectCats);
+      const bScore = commonCategories(b.data.categories || [], projectCats);
+      return bScore - aScore;
+    });
+
+    // Take top 4 related, sorted by order
+    const relatedProjects = sortedByRelevance
+      .slice(0, 4)
+      .sort((a, b) => a.data.order - b.data.order);
+
+    return {
+      params: { slug: project.slug },
+      props: { project, relatedProjects },
+    };
+  });
+}
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  relatedProjects: CollectionEntry<'projects'>[];
+}
+
+const { project, relatedProjects } = Astro.props;
+---
+
+<Post project={project} relatedProjects={relatedProjects} />

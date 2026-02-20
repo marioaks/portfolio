@@ -1,0 +1,67 @@
+---
+/**
+ * Image Component for MDX
+ * Responsive image with optional caption and size variants
+ *
+ * Size variants:
+ *   xs: max-width 320px
+ *   sm: max-width 650px (text width)
+ *   md: max-width 768px
+ *   lg: full-bleed, max 1000px
+ *   xl: full-bleed, max 1250px
+ *   xxl: full-bleed, max 2000px
+ */
+import { Image } from 'astro:assets';
+
+interface Props {
+  src: ImageMetadata | string;
+  alt?: string;
+  caption?: string;
+  xs?: boolean;
+  sm?: boolean;
+  md?: boolean;
+  lg?: boolean;
+  xl?: boolean;
+  xxl?: boolean;
+  width?: number;
+  height?: number;
+}
+
+const { src, alt = '', caption, xs, sm, md, lg, xl, xxl, width, height } = Astro.props;
+
+// Build class list
+const classes: string[] = ['img-figure'];
+
+if (xxl) classes.push('size-xxl', 'full-width');
+else if (xl) classes.push('size-xl', 'full-width');
+else if (lg) classes.push('size-lg', 'full-width');
+else if (md) classes.push('size-md');
+else if (sm) classes.push('size-sm');
+else if (xs) classes.push('size-xs');
+
+// Handle both ImageMetadata and string URLs
+const isImageMetadata = typeof src !== 'string';
+const imgWidth = width || (isImageMetadata ? src.width : 1);
+const imgHeight = height || (isImageMetadata ? src.height : 1);
+
+// Calculate aspect ratio for FlexImages equal-height layout
+const aspectRatio = imgWidth / imgHeight;
+---
+
+<figure class={classes.join(' ')} style={`--aspect-ratio: ${aspectRatio.toFixed(4)};`}>
+  {
+    isImageMetadata ? (
+      <Image
+        src={src}
+        alt={alt || caption || ''}
+        width={imgWidth}
+        height={imgHeight}
+        loading="lazy"
+        decoding="async"
+      />
+    ) : (
+      <img src={src} alt={alt || caption || ''} loading="lazy" decoding="async" />
+    )
+  }
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>

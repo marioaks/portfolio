@@ -1,0 +1,149 @@
+/**
+ * Font Face Declarations
+ * Custom fonts with font-display: swap for better performance
+ */
+
+@layer tokens {
+
+  /* Sohne - Body Sans */
+  @font-face {
+    font-family: 'Sohne';
+    src:
+      url('/fonts/Sohne-Leicht.woff2') format('woff2'),
+      url('/fonts/Sohne-Leicht.woff') format('woff');
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: 'Sohne';
+    src:
+      url('/fonts/Sohne-Buch.woff2') format('woff2'),
+      url('/fonts/Sohne-Buch.woff') format('woff');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  /* Tiempos Headline - Header Serif */
+  @font-face {
+    font-family: 'Tiempos Headline';
+    src:
+      url('/fonts/TiemposHeadline-Light.woff2') format('woff2'),
+      url('/fonts/TiemposHeadline-Light.woff') format('woff');
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: 'Tiempos Headline';
+    src:
+      url('/fonts/TiemposHeadline-LightItalic.woff2') format('woff2'),
+      url('/fonts/TiemposHeadline-LightItalic.woff') format('woff');
+    font-weight: 300;
+    font-style: italic;
+    font-display: swap;
+  }
+
+  /* Tiempos Text - Body Serif */
+  @font-face {
+    font-family: 'Tiempos Text';
+    src:
+      url('/fonts/TiemposText-Regular.woff2') format('woff2'),
+      url('/fonts/TiemposText-Regular.woff') format('woff');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: 'Tiempos Text';
+    src:
+      url('/fonts/TiemposText-Regular-Italic.woff2') format('woff2'),
+      url('/fonts/TiemposText-Regular-Italic.woff') format('woff');
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: 'Tiempos Text';
+    src:
+      url('/fonts/TiemposText-Medium.woff2') format('woff2'),
+      url('/fonts/TiemposText-Medium.woff') format('woff');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  /* ES Replan Variform - Display/Accent Font */
+  @font-face {
+    font-family: 'ES Replan Variform';
+    src:
+      url('/fonts/ESReplanVariform-Regular2.woff2') format('woff2'),
+      url('/fonts/ESReplanVariform-Regular2.woff') format('woff');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  /* Louize Display - Hero/Display Font */
+  @font-face {
+    font-family: 'Louize Display';
+    src: url('/assets/fonts/LouizeDisplayRegular.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: 'Louize Display';
+    src: url('/assets/fonts/LouizeDisplayItalic.woff2') format('woff2');
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+  }
+
+  /* Louize - Body Serif */
+  @font-face {
+    font-family: 'Louize';
+    src: url('/assets/fonts/LouizeRegular.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: 'Louize';
+    src: url('/assets/fonts/LouizeItalic.woff2') format('woff2');
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: 'Louize';
+    src: url('/assets/fonts/LouizeMedium.woff2') format('woff2');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: 'Louize';
+    src: url('/assets/fonts/LouizeMediumItalic.woff2') format('woff2');
+    font-weight: 500;
+    font-style: italic;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: 'Louize';
+    src: url('/assets/fonts/LouizeBold.woff2') format('woff2');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+  }
+}

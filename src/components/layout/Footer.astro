@@ -1,0 +1,110 @@
+---
+/**
+ * Footer
+ * Multi-column editorial footer
+ */
+import { SITE, SOCIAL_LINKS } from '@/lib/constants';
+
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-col">
+      <p class="copyright">© {currentYear} {SITE.author.name},<br />all rights reserved.</p>
+    </div>
+
+    <div class="footer-col">
+      <a href="/work" class="footer-link">Work</a>
+      <a href="/resume" class="footer-link">About</a>
+      <a href="/contact" class="footer-link">Contact</a>
+    </div>
+
+    <div class="footer-col">
+      <a href={SOCIAL_LINKS.linkedin} target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn</a>
+      <a href={SOCIAL_LINKS.github} target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a>
+      <a href={SOCIAL_LINKS.instagram} target="_blank" rel="noopener noreferrer" class="footer-link">Instagram</a>
+    </div>
+
+    <div class="footer-col footer-col-right">
+      <a href="mailto:maksiyote@gmail.com" class="footer-link">maksiyote@gmail.com</a>
+      <span class="footer-text">New York, NY</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    border-top: 1px solid var(--color-rule);
+    margin-top: var(--space-xl);
+  }
+
+  .footer-inner {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1.5fr;
+    gap: var(--space-md);
+    max-width: var(--content-max-width);
+    margin-inline: auto;
+    padding: var(--space-lg) var(--page-padding);
+  }
+
+  .footer-col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .footer-col-right {
+    text-align: right;
+    align-items: flex-end;
+  }
+
+  .copyright {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+    margin: 0;
+    line-height: 1.5;
+    max-width: none;
+  }
+
+  .footer-link {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--color-text);
+    text-decoration: none;
+    transition: opacity var(--transition-fast);
+    line-height: 1.7;
+  }
+
+  .footer-link:hover {
+    opacity: 0.4;
+  }
+
+  .footer-text {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+    line-height: 1.7;
+  }
+
+  @media (max-width: 768px) {
+    .footer-inner {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--page-padding);
+    }
+
+    .footer-col-right {
+      text-align: left;
+      align-items: flex-start;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .footer-inner {
+      grid-template-columns: 1fr;
+      gap: var(--space-sm);
+    }
+  }
+</style>

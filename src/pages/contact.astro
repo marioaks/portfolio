@@ -1,0 +1,141 @@
+---
+/**
+ * Contact Page
+ */
+import Page from '@/layouts/Page.astro';
+---
+
+<Page title="Contact" description="Get in touch with Mario Aksiyote">
+  <div class="contact-page">
+    <header class="page-header">
+      <h1 class="page-title">Let's Chat.</h1>
+    </header>
+
+    <div class="contact-grid">
+      <div class="contact-intro">
+        <p class="intro-text">
+          I'm currently open to hearing out new opportunities. Let me know if you think we should
+          collaborate — I'd love to chat.
+        </p>
+      </div>
+
+      <div class="contact-details">
+        <div class="detail">
+          <span class="detail-label">EMAIL</span>
+          <a href="mailto:maksiyote@gmail.com" class="detail-value">maksiyote@gmail.com</a>
+        </div>
+
+        <div class="detail">
+          <span class="detail-label">PHONE</span>
+          <span class="detail-value">(1)-917-803-1401</span>
+        </div>
+
+        <div class="detail">
+          <span class="detail-label">ELSEWHERE</span>
+          <div class="social-list">
+            <a href="https://www.linkedin.com/in/marioaks/" target="_blank" rel="noopener noreferrer" class="social-link">LinkedIn</a>
+            <a href="https://github.com/marioaks" target="_blank" rel="noopener noreferrer" class="social-link">GitHub</a>
+            <a href="https://twitter.com/maksiyote" target="_blank" rel="noopener noreferrer" class="social-link">Twitter</a>
+            <a href="https://www.instagram.com/maksiyote/" target="_blank" rel="noopener noreferrer" class="social-link">Instagram</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</Page>
+
+<style>
+  .contact-page {
+    max-width: 900px;
+    margin-inline: auto;
+    padding: var(--space-xl) var(--page-padding) var(--space-xl);
+  }
+
+  .page-header {
+    margin-bottom: var(--space-lg);
+  }
+
+  .page-title {
+    font-family: var(--font-display);
+    font-size: var(--text-display);
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    line-height: 0.9;
+    margin: 0;
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-lg);
+    padding-top: var(--space-lg);
+    border-top: 1px solid var(--color-rule);
+  }
+
+  .intro-text {
+    font-family: var(--font-body-serif);
+    font-size: var(--text-body-lg);
+    font-style: italic;
+    line-height: 1.55;
+    max-width: 30em;
+    margin: 0;
+  }
+
+  .contact-details {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+
+  .detail-label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-text-muted);
+    margin-bottom: 0.375rem;
+  }
+
+  .detail-value {
+    font-family: var(--font-body-serif);
+    font-size: var(--text-body);
+    color: var(--color-text);
+    text-decoration: none;
+    transition: opacity var(--transition-fast);
+  }
+
+  a.detail-value:hover {
+    opacity: 0.4;
+  }
+
+  .social-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .social-link {
+    font-family: var(--font-body-serif);
+    font-size: var(--text-body);
+    color: var(--color-text);
+    text-decoration: none;
+    transition: opacity var(--transition-fast);
+  }
+
+  .social-link:hover {
+    opacity: 0.4;
+  }
+
+  @media (max-width: 640px) {
+    .page-title {
+      font-size: var(--text-h1);
+    }
+
+    .contact-grid {
+      grid-template-columns: 1fr;
+      gap: var(--space-md);
+    }
+  }
+</style>

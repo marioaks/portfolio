@@ -1,0 +1,122 @@
+---
+/**
+ * Navbar
+ * Monospace-driven nav for interior pages
+ */
+const currentPath = Astro.url.pathname;
+
+function isActive(href: string): boolean {
+  if (href === '/') return currentPath === '/';
+  return currentPath.startsWith(href);
+}
+
+const navLinks = [
+  { href: '/work', label: 'Work', num: '01' },
+  { href: '/resume', label: 'About', num: '02' },
+  { href: '/contact', label: 'Contact', num: '03' },
+];
+---
+
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="/" class="site-name">Mario Aksiyote</a>
+
+    <div class="nav-links">
+      {
+        navLinks.map((link) => (
+          <a
+            href={link.href}
+            class:list={['nav-link', { active: isActive(link.href) }]}
+          >
+            <span class="nav-num">[{link.num}]</span> {link.label.toUpperCase()}
+          </a>
+        ))
+      }
+    </div>
+
+    <a href="/assets/files/resume.pdf" class="resume-link" target="_blank">RESUME ↗</a>
+  </div>
+</nav>
+
+<style>
+  .navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-rule);
+  }
+
+  .navbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem var(--page-padding);
+    max-width: var(--content-max-width);
+    margin-inline: auto;
+  }
+
+  .site-name {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 400;
+    text-decoration: none;
+    color: var(--color-text);
+    letter-spacing: -0.01em;
+    transition: opacity var(--transition-fast);
+  }
+
+  .site-name:hover {
+    opacity: 0.4;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  .nav-link {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    color: var(--color-text);
+    transition: opacity var(--transition-fast);
+  }
+
+  .nav-link:hover {
+    opacity: 0.4;
+  }
+
+  .nav-link.active {
+    opacity: 0.4;
+  }
+
+  .nav-num {
+    color: var(--color-text-light);
+  }
+
+  .resume-link {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    color: var(--color-text);
+    transition: opacity var(--transition-fast);
+  }
+
+  .resume-link:hover {
+    opacity: 0.4;
+  }
+
+  @media (max-width: 640px) {
+    .nav-links {
+      display: none;
+    }
+
+    .resume-link {
+      display: none;
+    }
+  }
+</style>

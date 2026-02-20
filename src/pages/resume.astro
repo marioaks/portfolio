@@ -1,0 +1,256 @@
+---
+/**
+ * Resume Page
+ * Clean vertical flow, editorial typography
+ */
+import Page from '@/layouts/Page.astro';
+import { SOCIAL_LINKS } from '@/lib/constants';
+---
+
+<Page
+  title="Resume"
+  description="Senior software engineer with 8+ years building user-facing products at scale."
+>
+  <div class="resume-page">
+    <!-- Title -->
+    <header class="page-header">
+      <h1 class="page-title">About</h1>
+    </header>
+
+    <!-- Bio -->
+    <section class="bio-section">
+      <p class="bio">
+        I'm Mario Aksiyote — a senior software engineer with 8+ years
+        building user-facing products at scale. Frontend expert in React + TypeScript with strong
+        product judgment and a high bar for code quality. I've led delivery of AI workflows, revenue-driving
+        launches, and high-craft user experiences at companies like Spotify and Topos.
+      </p>
+
+      <div class="links-row">
+        <a href="/assets/files/resume.pdf" download class="ext-link">Download PDF ↗</a>
+        <a href={SOCIAL_LINKS.linkedin} target="_blank" rel="noopener noreferrer" class="ext-link">LinkedIn ↗</a>
+        <a href={SOCIAL_LINKS.github} target="_blank" rel="noopener noreferrer" class="ext-link">GitHub ↗</a>
+        <a href="mailto:maksiyote@gmail.com" class="ext-link">Email ↗</a>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section class="section">
+      <h2 class="section-label">EXPERIENCE</h2>
+
+      <div class="entries">
+        <div class="entry">
+          <span class="entry-dates">2021 – Present</span>
+          <h3 class="entry-title">Spotify</h3>
+          <p class="entry-role">Senior Software Engineer → Engineering Lead</p>
+          <p class="entry-location">New York, NY</p>
+        </div>
+
+        <div class="entry">
+          <span class="entry-dates">2020 – 2021</span>
+          <h3 class="entry-title">Tradewing</h3>
+          <p class="entry-role">Software Engineer, Frontend</p>
+          <p class="entry-location">Remote</p>
+        </div>
+
+        <div class="entry">
+          <span class="entry-dates">2017 – 2020</span>
+          <h3 class="entry-title">Topos</h3>
+          <p class="entry-role">Lead Software Engineer, Frontend</p>
+          <p class="entry-location">New York, NY</p>
+        </div>
+
+        <div class="entry">
+          <span class="entry-dates">2013 – 2017</span>
+          <h3 class="entry-title">UPenn</h3>
+          <p class="entry-role">B.A., Computer Science & Economics</p>
+          <p class="entry-location">Philadelphia, PA</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="section">
+      <h2 class="section-label">SKILLS</h2>
+
+      <div class="skills-grid">
+        <div class="skill-group">
+          <h3 class="skill-cat">Frontend</h3>
+          <p class="skill-list">React, TypeScript, Next.js, CSS, Tailwind, shadcn/ui</p>
+        </div>
+        <div class="skill-group">
+          <h3 class="skill-cat">Backend</h3>
+          <p class="skill-list">Node.js, Java, Python, GraphQL, REST, SQL</p>
+        </div>
+        <div class="skill-group">
+          <h3 class="skill-cat">AI / Data</h3>
+          <p class="skill-list">LLM + TTS APIs, Prompt Engineering, LLM evals</p>
+        </div>
+        <div class="skill-group">
+          <h3 class="skill-cat">Tools</h3>
+          <p class="skill-list">Claude/Cursor, Figma, Git, D3.js; Spanish (fluent)</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</Page>
+
+<style>
+  .resume-page {
+    max-width: 900px;
+    margin-inline: auto;
+    padding: var(--space-xl) var(--page-padding) var(--space-xl);
+  }
+
+  /* ---- Header ---- */
+  .page-header {
+    margin-bottom: var(--space-lg);
+  }
+
+  .page-title {
+    font-family: var(--font-display);
+    font-size: var(--text-display);
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    line-height: 0.9;
+    margin: 0;
+  }
+
+  /* ---- Bio ---- */
+  .bio-section {
+    padding-bottom: var(--space-lg);
+    border-bottom: 1px solid var(--color-rule);
+    margin-bottom: var(--space-lg);
+  }
+
+  .bio {
+    font-family: var(--font-body-serif);
+    font-size: var(--text-body-lg);
+    font-style: italic;
+    font-weight: 400;
+    line-height: 1.55;
+    color: var(--color-text);
+    max-width: 42em;
+    margin: 0 0 var(--space-md);
+  }
+
+  .links-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+  }
+
+  .ext-link {
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-text);
+    text-decoration: none;
+    transition: opacity var(--transition-fast);
+  }
+
+  .ext-link:hover {
+    opacity: 0.4;
+  }
+
+  /* ---- Sections ---- */
+  .section {
+    margin-bottom: var(--space-lg);
+  }
+
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-md);
+  }
+
+  /* ---- Entries ---- */
+  .entries {
+    border-top: 1px solid var(--color-rule);
+  }
+
+  .entry {
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--color-rule);
+  }
+
+  .entry-dates {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-text-muted);
+    margin-bottom: 0.5rem;
+  }
+
+  .entry-title {
+    font-family: var(--font-display);
+    font-size: var(--text-h2);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin: 0 0 0.375rem;
+  }
+
+  .entry-role {
+    font-family: var(--font-body-serif);
+    font-size: var(--text-body);
+    margin: 0 0 0.125rem;
+    max-width: none;
+  }
+
+  .entry-location {
+    font-family: var(--font-mono);
+    font-size: var(--text-caption);
+    color: var(--color-text-muted);
+    margin: 0;
+  }
+
+  /* ---- Skills ---- */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-md);
+  }
+
+  .skill-cat {
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-text-muted);
+    margin: 0 0 0.375rem;
+  }
+
+  .skill-list {
+    font-family: var(--font-body-serif);
+    font-size: var(--text-body);
+    line-height: 1.5;
+    color: var(--color-text);
+    margin: 0;
+    max-width: none;
+  }
+
+  @media (max-width: 640px) {
+    .page-title {
+      font-size: var(--text-h1);
+    }
+
+    .entry-title {
+      font-size: var(--text-h3);
+    }
+
+    .skills-grid {
+      grid-template-columns: 1fr;
+      gap: var(--space-sm);
+    }
+  }
+</style>
